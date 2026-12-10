@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-121319-E1D1-hanna-a393173-power-of-two-parity",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $A(x)=\\sum_{n\\ge 0}a(n)x^n\\in\\mathbb Q[[x]]$ satisfy $a(0)=1$ and\n$$\n[x^n]\\bigl(A(x)-n^2x\\bigr)^{-1}=0\n\\qquad\\text{for every integer } n\\ge 1.\n$$\nShow that such a series exists. Prove that for every such series and every $n\\ge 1$, the coefficient $a(n)$ is an integer, and that it is odd if and only if $n=2^k$ for some integer $k\\ge 0$.",
+          "title": "Hanna’s power-of-two parity conjecture for OEIS A393173",
+          "value": "The defining equations use a different inverse series at each positive degree. The conjecture determines the entire set of positive indices with odd coefficients, namely $1,2,4,8,\\ldots$."
+        },
+        "zh": {
+          "statement": "设 $A(x)=\\sum_{n\\ge 0}a(n)x^n\\in\\mathbb Q[[x]]$ 满足 $a(0)=1$，并且对每个整数 $n\\ge 1$ 都有\n$$\n[x^n]\\bigl(A(x)-n^2x\\bigr)^{-1}=0.\n$$\n证明这样的级数存在，并且对任意这样的级数与每个 $n\\ge 1$，系数 $a(n)$ 都是整数，且 $a(n)$ 为奇数当且仅当存在整数 $k\\ge 0$ 使得 $n=2^k$。",
+          "title": "Hanna 的 OEIS A393173 二的幂奇偶性猜想",
+          "value": "定义方程在每个正次数上取不同逆级数的系数。猜想断言奇数系数恰好位于 $1,2,4,8,\\ldots$。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Paul D. Hanna"
+        ],
+        "locator": "First COMMENTS item, “Conjecture: for n > 0, a(n) is odd iff n is a power of 2.” FORMULA (1), OFFSET and the leading term in EXAMPLE specify the normalized series.",
+        "path": "README.md",
+        "prior_credit": "Paul D. Hanna posed the parity conjecture in OEIS A393173. The pinned TrureTuring theorem HannaA393173PowerTwoParity.result proves existence of a normalized rational solution and integrality with the stated parity equivalence for every positive-degree coefficient of every such solution.",
+        "revision": "3a86132db0137c53b0e47db416991fa3619caf08",
+        "sha256": "4c477f60bd8572779156086e6540677fe7f457c3547d72d92140525a9ee8375d"
+      },
+      "state": "preparing",
+      "target_digest": "ecc8cee69c76bc181573d1520795b578601a28d9802b02ffe06c8b3d3aa525df"
+    }
+  }
 }
