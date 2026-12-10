@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Natural degree zero is part of the series and supplies its normalized constant term.",
+      "clause": "formal-series-domain",
+      "conclusion": "The target asserts existence in this domain and a theorem about every member of this domain satisfying the defining predicate.",
+      "definitions": "The series uses ordinary coefficients a(n) = coeff n A, indexed by natural degrees starting at zero.",
+      "dependencies": "Mathlib PowerSeries, coeff and constantCoeff give the formal algebraic meaning without analytic convergence hypotheses.",
+      "hypotheses": "The ambient rational series are restricted by the constant coefficient and diagonal equation in hannaA393173IsGF.",
+      "nonvacuity": "The standalone existence conjunct makes the domain of normalized solutions inhabited in the proposition.",
+      "quantifiers": "The domain of both the existential witness and the arbitrary solution is the full type PowerSeries ℚ.",
+      "scope_and_credit": "OEIS FORMULA at archived HTML line 243 introduces the ordinary series. The rational ambient domain is explicit in the frozen strengthened statement.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Degree zero is fixed to one and is outside the positive-degree oddness test.",
+      "clause": "constant-normalization",
+      "conclusion": "The normalization is a defining condition on both the existence witness and any solution to which the conclusion applies.",
+      "definitions": "For a power series, constantCoeff A is the coefficient at natural degree zero.",
+      "dependencies": "The Mathlib equality between the zeroth coefficient and constantCoeff connects the displayed a(0) with this clause.",
+      "hypotheses": "The equality constantCoeff A = 1 is conjoined with the positive-degree diagonal equations.",
+      "nonvacuity": "The existential first conjunct expressly requires a series satisfying the normalization and all the equations together.",
+      "quantifiers": "Every series admitted by the predicate must have the same normalized constant coefficient.",
+      "scope_and_credit": "Archived OEIS OFFSET at line 184 starts at zero and EXAMPLE at line 265 gives the constant term one.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = 1 the shift is X. No zero-degree vanishing is required, so the unit constant term remains compatible with the equations.",
+      "clause": "inverse-and-coefficient",
+      "conclusion": "The coefficient of degree n in the multiplicative inverse of the entire shifted series is the quantity set to zero.",
+      "definitions": "C embeds a rational as a constant series, X is the series variable, and coeff n extracts the nth coefficient of the inverse.",
+      "dependencies": "This clause uses Mathlib formal-series multiplication, inverse and coefficients over ℚ, with C and X encoding the linear shift.",
+      "hypotheses": "Subtracting the degree-one series C ((n : ℚ) ^ 2) * X preserves constant coefficient one and hence invertibility.",
+      "nonvacuity": "The explicitly required normalized solution has a well-defined unit inverse for each shift because each shift retains constant coefficient one.",
+      "quantifiers": "For each natural index at least one, the subtraction and inverse use that index and the coefficient is read in that same degree.",
+      "scope_and_credit": "This is the interpretation of 1/(A(x) − n²x) and [x^n] in Hanna’s FORMULA (1), archived HTML line 245.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first constraint is at n = 1. Degree zero belongs to the normalization clause instead of the vanishing family.",
+      "clause": "diagonal-equations",
+      "conclusion": "The diagonal coefficient is zero in each separately shifted inverse. The equation refers neither to the whole inverse nor to all coefficients of a single inverse.",
+      "definitions": "The rational cast of n is squared and then multiplied by the degree-one variable, all inside the inverse.",
+      "dependencies": "The exact pinned definition IsGF at lines 61–62 uses the same coefficient, shift, inverse and range as the frozen predicate.",
+      "hypotheses": "These equations and the unit constant coefficient are joined in the defining predicate, and are required at every positive degree.",
+      "nonvacuity": "The target separately asserts existence of a series satisfying the whole infinite family along with normalization.",
+      "quantifiers": "The displayed integer indices at least one correspond exactly to naturals n with 1 ≤ n in Lean.",
+      "scope_and_credit": "The same diagonal condition is in the OEIS title, FORMULA (1), and EXAMPLE, archived HTML lines 130, 245 and 267.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The witness is a full degree-zero-normalized series with equations in every positive degree.",
+      "clause": "existence",
+      "conclusion": "The first conjunct proves that at least one solution exists. No uniqueness conclusion is part of this frozen target.",
+      "definitions": "Such a series denotes a witness to hannaA393173IsGF, including both unit constant term and diagonal equations.",
+      "dependencies": "The pinned upstream claim contains the same conjunct, and result lines 239–245 supplies its witness.",
+      "hypotheses": "The existence conjunct has no external solvability or integrality premise. It must supply a normalized solution.",
+      "nonvacuity": "An empty solution class would falsify this conjunct, so the universal parity implication cannot discharge the whole target vacuously.",
+      "quantifiers": "An existential quantifier over rational formal power series stands before the separate universal assertion.",
+      "scope_and_credit": "Existence is explicit in the preregistered strengthened formulation and is compatible with the source’s defined OEIS sequence. The COMMENTS sentence itself asks for parity.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The witness is needed for n = 1 and every later degree. Degree zero is already the integer one by normalization.",
+      "clause": "positive-degree-integrality",
+      "conclusion": "The equality coeff n A = (m : ℚ) proves integrality and identifies the integer whose oddness the next clause tests.",
+      "definitions": "An integral rational coefficient is a rational value equal to the canonical image of an integer.",
+      "dependencies": "The upstream statement spells the right side as m with an implicit ℤ-to-ℚ coercion. The frozen target writes the same coercion explicitly.",
+      "hypotheses": "Only hannaA393173IsGF and positivity of the index appear as premises of this universally quantified implication.",
+      "nonvacuity": "Existence of a normalized solution is proved separately, and no coefficient-integrality hypothesis is imposed.",
+      "quantifiers": "For every normalized rational solution and each positive natural index, the proposition must furnish an integer m.",
+      "scope_and_credit": "The original OEIS concerns an integer sequence. This target makes positive-degree integrality a proof obligation for every rational solution, as in the pinned preregistration.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The natural exponent may be zero, so n = 1 qualifies. The claim has no oddness requirement at n = 0.",
+      "clause": "power-of-two-parity",
+      "conclusion": "The biconditional proves both that an odd coefficient lies at a power of two and that a power-of-two index has an odd coefficient.",
+      "definitions": "Odd m is ordinary integer oddness and n = 2 ^ k is an equality in the natural numbers.",
+      "dependencies": "The pinned result proves claim, with the same Odd, natural exponent and biconditional at line 67. No finite testing replaces the theorem.",
+      "hypotheses": "The tested m is tied to the actual coefficient by rational cast equality. No parity property is used as a premise.",
+      "nonvacuity": "Existence supplies actual normalized solutions, and coefficient equality makes the parity assertion about a uniquely determined integer value.",
+      "quantifiers": "For every normalized A and positive n, the equivalence tests the integer witness m. The exponent k is an existential natural.",
+      "scope_and_credit": "Hanna’s first COMMENTS item at archived HTML line 200 asks exactly this equivalence. The mod-four conjecture at line 202 is a separate target.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "5137d4bf406e062eca80e929ddf48ad24a0dc0f8c8ae8b9cb58741c2c33586f9",
+  "repository": "lean4human/L4H-20261210-121319-E1D1-hanna-a393173-power-of-two-parity",
+  "reviewer_operation": "site-review-6tuBaIPF2FxixLeBH7HIUrLgYjr1NW20JFcY7ncCrGM",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "I compared the entire frozen Original statement and Definitions and assumptions with Target.lean and with both decoded translations. The seven paired excerpts cover the rational formal-series domain, constant normalization, coefficient extraction and inversion, each positive-degree diagonal equation, existence, all-solution integrality, and both directions of the power-of-two parity equivalence. These comprise the full frozen target. The parity conjecture and defining equation match OEIS A393173 COMMENTS item 1 and FORMULA (1). The existence and universal integrality clauses are explicit in the frozen and preregistered version, and COMMENTS item 2 is a distinct conjecture.",
+  "source_digest": "4c477f60bd8572779156086e6540677fe7f457c3547d72d92140525a9ee8375d",
+  "target_id": "proposition"
+}
