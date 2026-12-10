@@ -24,6 +24,30 @@
           "value": "定义方程在每个正次数上取不同逆级数的系数。猜想断言奇数系数恰好位于 $1,2,4,8,\\ldots$。"
         }
       },
+      "review": {
+        "boundary_cases": "The constant coefficient at n = 0 equals one and the parity test starts at n = 1. The case k = 0 gives n = 1. The shifted series all retain constant coefficient one.",
+        "correspondence": {
+          "conclusion": "The target asserts existence and, for every normalized solution and every positive n, an integer coefficient witness whose oddness is equivalent to n = 2^k for a natural k.",
+          "correspondence": "Unfolding hannaA393173IsGF and wishpool_target_prop matches the pinned IsGF and claim. The local explicit cast (m : ℚ) is the coercion implicit in the pinned statement.",
+          "definitions": "The ordinary generating series and the squared-index shifted inverse come from FORMULA (1), archived HTML lines 243–245. OFFSET and EXAMPLE establish the constant term one at lines 184 and 265.",
+          "hypotheses": "A solution is a rational formal series whose constant coefficient is one and whose nth coefficient after taking the inverse of A − n²x vanishes at every n ≥ 1. Its shifted inverse exists because its constant coefficient is one.",
+          "reviewer": "site-review-6tuBaIPF2FxixLeBH7HIUrLgYjr1NW20JFcY7ncCrGM",
+          "scope": "This audit covers COMMENTS item 1 and its frozen/preregistered strengthening by existence and integrality. Item 2 asks a separate mod-four question. Sibling OEIS entries impose different defining equations.",
+          "source_statement": "OEIS A393173 first COMMENTS item (archived HTML line 200) states that for n > 0 the coefficient a(n) is odd if and only if n is a power of 2."
+        },
+        "dependencies": "The frozen target uses Mathlib formal power series and integer Odd. The matching proof file imports Target and invokes the exact public theorem from the pinned upstream module. The site’s elaboration and proof CI provide separate receipts.",
+        "domains": "The ambient ring is ℚ[[x]]. Natural degrees n ≥ 1 encode positive integers, m ranges over ℤ, and k ranges over the nonnegative integers as ℕ.",
+        "evidence": {
+          "audit_sha256": "c7abf2ea611de2f813e30313b2a8f77aa39ff40cba42096e633589c1f08447ea",
+          "owner_pull_request": 1,
+          "proposal_sha256": "5137d4bf406e062eca80e929ddf48ad24a0dc0f8c8ae8b9cb58741c2c33586f9"
+        },
+        "nonvacuity": "The first conjunct requires an actual normalized solution, and the second establishes integrality and parity for all solutions without assuming either property.",
+        "preparer": "site-publication-3a86132db0137c53b0e47db416991fa3619caf08",
+        "reviewer": "site-review-6tuBaIPF2FxixLeBH7HIUrLgYjr1NW20JFcY7ncCrGM",
+        "source_sha256": "4c477f60bd8572779156086e6540677fe7f457c3547d72d92140525a9ee8375d",
+        "target_digest": "ecc8cee69c76bc181573d1520795b578601a28d9802b02ffe06c8b3d3aa525df"
+      },
       "source": {
         "authors": [
           "Paul D. Hanna"
@@ -34,7 +58,7 @@
         "revision": "3a86132db0137c53b0e47db416991fa3619caf08",
         "sha256": "4c477f60bd8572779156086e6540677fe7f457c3547d72d92140525a9ee8375d"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "ecc8cee69c76bc181573d1520795b578601a28d9802b02ffe06c8b3d3aa525df"
     }
   }

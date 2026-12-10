@@ -1,0 +1,111 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $A(x)=\\sum_{n\\ge 0}a(n)x^n\\in\\mathbb Q[[x]]$ satisfy $a(0)=1$ and",
+      "id": "formal-series-domain",
+      "lean_fragment": "def hannaA393173IsGF (A : PowerSeries ℚ) : Prop :=",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $A(x)=\\sum_{n\\ge 0}a(n)x^n\\in\\mathbb Q[[x]]$ satisfy $a(0)=1$ and",
+      "id": "constant-normalization",
+      "lean_fragment": "constantCoeff A = 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Here $[x^n]$ extracts the coefficient of $x^n$. The inverse is taken in $\\mathbb Q[[x]]$ and exists because $A(x)-n^2x$ has coefficient $1$ in degree zero.",
+      "id": "inverse-and-coefficient",
+      "lean_fragment": "constantCoeff A = 1 ∧\n    ∀ n : ℕ, 1 ≤ n → coeff n (A - C ((n : ℚ) ^ 2) * X)⁻¹ = 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\n[x^n]\\bigl(A(x)-n^2x\\bigr)^{-1}=0\n\\qquad\\text{for every integer } n\\ge 1.\n$$",
+      "id": "diagonal-equations",
+      "lean_fragment": "∀ n : ℕ, 1 ≤ n → coeff n (A - C ((n : ℚ) ^ 2) * X)⁻¹ = 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Show that such a series exists. Prove that for every such series and every $n\\ge 1$",
+      "id": "existence",
+      "lean_fragment": "(∃ A : PowerSeries ℚ, hannaA393173IsGF A) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove that for every such series and every $n\\ge 1$, the coefficient $a(n)$ is an integer",
+      "id": "positive-degree-integrality",
+      "lean_fragment": "∀ A : PowerSeries ℚ, hannaA393173IsGF A →\n      ∀ n : ℕ, 0 < n → ∃ m : ℤ,\n        coeff n A = (m : ℚ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "it is odd if and only if $n=2^k$ for some integer $k\\ge 0$.",
+      "id": "power-of-two-parity",
+      "lean_fragment": "coeff n A = (m : ℚ) ∧ (Odd m ↔ ∃ k : ℕ, n = 2 ^ k)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-3a86132db0137c53b0e47db416991fa3619caf08",
+  "reading": {
+    "en": {
+      "contribution": "The frozen statement formalizes the parity equivalence for every normalized rational solution. It explicitly requires a normalized solution to exist and proves positive-degree integrality so that oddness is evaluated on the actual integer coefficient.",
+      "credit": "Paul D. Hanna posed the conjecture in the first COMMENTS item of OEIS A393173. March 5, 2026 dates the entry’s AUTHOR line. TrureTuring supplies the later formal solution in HannaA393173PowerTwoParity.result at 1161e97e2525bf5f234321685d4420c8c52f30a4.",
+      "motivation": "The generating series is defined by diagonal coefficients of a different shifted inverse at each positive degree. Hanna’s conjecture specifies precisely which positive degrees have odd coefficients.",
+      "statement": "Let $A(x)=\\sum_{n\\ge 0}a(n)x^n\\in\\mathbb Q[[x]]$ satisfy $a(0)=1$ and\n$$\n[x^n]\\bigl(A(x)-n^2x\\bigr)^{-1}=0\n\\qquad\\text{for every integer } n\\ge 1.\n$$\nShow that such a series exists. Prove that for every such series and every $n\\ge 1$, the coefficient $a(n)$ is an integer, and that it is odd if and only if $n=2^k$ for some integer $k\\ge 0$.",
+      "title": "Hanna’s power-of-two parity conjecture for OEIS A393173"
+    },
+    "zh": {
+      "contribution": "冻结命题要求至少存在一个归一化有理形式幂级数，并证明任一此类解的所有正次系数都是整数。这些整数系数为奇数当且仅当其下标为二的非负整数次幂。",
+      "credit": "Paul D. Hanna 在 OEIS A393173 的 COMMENTS 第一条提出原猜想。2026 年 3 月 5 日是条目 AUTHOR 栏的署期。后续形式化解答由 TrureTuring 提供，见固定提交 1161e97e2525bf5f234321685d4420c8c52f30a4 的 HannaA393173PowerTwoParity.result。",
+      "motivation": "这一生成级数由一组对角条件确定。每个正次数都使用按该下标平移后取逆的不同级数。Hanna 的猜想刻画哪些正下标上的系数为奇数。",
+      "statement": "设 $A(x)=\\sum_{n\\ge 0}a(n)x^n\\in\\mathbb Q[[x]]$ 满足 $a(0)=1$，并且对每个整数 $n\\ge 1$ 都有\n$$\n[x^n]\\bigl(A(x)-n^2x\\bigr)^{-1}=0.\n$$\n证明这样的级数存在，并且对任意这样的级数与每个 $n\\ge 1$，系数 $a(n)$ 都是整数，且 $a(n)$ 为奇数当且仅当存在整数 $k\\ge 0$ 使得 $n=2^k$。",
+      "title": "Hanna 的 OEIS A393173 二的幂奇偶性猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-121319-E1D1-hanna-a393173-power-of-two-parity",
+  "review_scope": {
+    "boundary_cases": "The constant coefficient at n = 0 equals one and the parity test starts at n = 1. The case k = 0 gives n = 1. The shifted series all retain constant coefficient one.",
+    "correspondence": {
+      "conclusion": "The target asserts existence and, for every normalized solution and every positive n, an integer coefficient witness whose oddness is equivalent to n = 2^k for a natural k.",
+      "correspondence": "Unfolding hannaA393173IsGF and wishpool_target_prop matches the pinned IsGF and claim. The local explicit cast (m : ℚ) is the coercion implicit in the pinned statement.",
+      "definitions": "The ordinary generating series and the squared-index shifted inverse come from FORMULA (1), archived HTML lines 243–245. OFFSET and EXAMPLE establish the constant term one at lines 184 and 265.",
+      "hypotheses": "A solution is a rational formal series whose constant coefficient is one and whose nth coefficient after taking the inverse of A − n²x vanishes at every n ≥ 1. Its shifted inverse exists because its constant coefficient is one.",
+      "reviewer": "site-review-6tuBaIPF2FxixLeBH7HIUrLgYjr1NW20JFcY7ncCrGM",
+      "scope": "This audit covers COMMENTS item 1 and its frozen/preregistered strengthening by existence and integrality. Item 2 asks a separate mod-four question. Sibling OEIS entries impose different defining equations.",
+      "source_statement": "OEIS A393173 first COMMENTS item (archived HTML line 200) states that for n > 0 the coefficient a(n) is odd if and only if n is a power of 2."
+    },
+    "dependencies": "The frozen target uses Mathlib formal power series and integer Odd. The matching proof file imports Target and invokes the exact public theorem from the pinned upstream module. The site’s elaboration and proof CI provide separate receipts.",
+    "domains": "The ambient ring is ℚ[[x]]. Natural degrees n ≥ 1 encode positive integers, m ranges over ℤ, and k ranges over the nonnegative integers as ℕ.",
+    "nonvacuity": "The first conjunct requires an actual normalized solution, and the second establishes integrality and parity for all solutions without assuming either property.",
+    "preparer": "site-publication-3a86132db0137c53b0e47db416991fa3619caf08",
+    "reviewer": "site-review-6tuBaIPF2FxixLeBH7HIUrLgYjr1NW20JFcY7ncCrGM",
+    "source_sha256": "4c477f60bd8572779156086e6540677fe7f457c3547d72d92140525a9ee8375d",
+    "target_digest": "ecc8cee69c76bc181573d1520795b578601a28d9802b02ffe06c8b3d3aa525df"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul D. Hanna"
+    ],
+    "locator": "First COMMENTS item, “Conjecture: for n > 0, a(n) is odd iff n is a power of 2.” FORMULA (1), OFFSET and the leading term in EXAMPLE specify the normalized series.",
+    "path": "README.md",
+    "prior_credit": "Paul D. Hanna posed the parity conjecture in OEIS A393173. The pinned TrureTuring theorem HannaA393173PowerTwoParity.result proves existence of a normalized rational solution and integrality with the stated parity equivalence for every positive-degree coefficient of every such solution.",
+    "revision": "3a86132db0137c53b0e47db416991fa3619caf08",
+    "sha256": "4c477f60bd8572779156086e6540677fe7f457c3547d72d92140525a9ee8375d"
+  },
+  "source_digest": "4c477f60bd8572779156086e6540677fe7f457c3547d72d92140525a9ee8375d",
+  "sources": {
+    "README.md": {
+      "sha256": "4c477f60bd8572779156086e6540677fe7f457c3547d72d92140525a9ee8375d"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen PowerSeries\n\n/-- The normalized inverse-diagonal equation defining OEIS A393173. -/\ndef hannaA393173IsGF (A : PowerSeries ℚ) : Prop :=\n  constantCoeff A = 1 ∧\n    ∀ n : ℕ, 1 ≤ n → coeff n (A - C ((n : ℚ) ^ 2) * X)⁻¹ = 0\n\n/-- The first conjecture in the COMMENTS of OEIS A393173, with existence and integrality. -/\ndef wishpool_target_prop : Prop :=\n  (∃ A : PowerSeries ℚ, hannaA393173IsGF A) ∧\n    ∀ A : PowerSeries ℚ, hannaA393173IsGF A →\n      ∀ n : ℕ, 0 < n → ∃ m : ℤ,\n        coeff n A = (m : ℚ) ∧ (Odd m ↔ ∃ k : ℕ, n = 2 ^ k)\n",
+    "state": "preparing",
+    "target_digest": "ecc8cee69c76bc181573d1520795b578601a28d9802b02ffe06c8b3d3aa525df"
+  },
+  "target_id": "proposition"
+}
